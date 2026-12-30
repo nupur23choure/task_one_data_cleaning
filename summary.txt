@@ -1,0 +1,35 @@
+Task 1: Data Cleaning and Preprocessing
+Name:
+Domain: Healthcare
+Dataset: Medical Appointment No Shows (Kaggle)
+Tool: Python (Pandas)
+
+1. About the data
+   Rows: 110527   Columns: 14
+
+2. Problems I found
+   - Missing values: 0
+   - Duplicate rows: 0
+   - Data type problems:  PatientId was float because 5 values had decimals.
+  ScheduledDay and AppointmentDay were text, not dates.
+   - Column name problems: The column names are not in a consistent format.
+   - Strange values: Age has a minimum of -1 (invalid) and a maximum of 115 (unusual).
+   - Gender was written as F and M
+   - Neighbourhood names were in all capitals
+ 
+3. Changes I made (and why)
+   - Renamed all columns to lowercase with underscores to maintain consistency
+   - Read PatientId as text, because it is an identifier
+   - Changed ScheduledDay and AppointmentDay text to date columns to datetime, saved as dd-mm-yyyy
+   - Set age to a whole-number type and replaced -1 with a blank
+   - Changed gender values F and M to Female and Male
+
+Kept as they are
+- 5 unusual patient IDs, because the correct values are unknown
+- Ages up to 115, because they are unusual but possible
+
+Final result
+- Rows before: 110,527   Rows after: 110,527
+- Columns: 14
+- Missing values after cleaning: 1 (age)
+- Cleaned file: cleaned_data.csv
